@@ -1,0 +1,51 @@
+// Canned tutor answers so the station can be tried without a camera or API key.
+export const DEMOS = {
+  force_motion: {
+    mode: 'simulation', subject: 'physics', detected_from: 'paper_photo',
+    extracted_summary: 'F = 10 N, m = 2 kg, formula used: a = F × m, answer: a = 20 m/s²',
+    simulation_params: { sim_type: 'force_motion', compared_quantity: 'acceleration', student_value: 20, actual_value: 5, unit: 'm/s²', mass_kg: 2, force_n: 10 },
+    strengths: 'You wrote down the force and the mass with the right units. Great start!',
+    issues: 'Acceleration is force divided by mass, not times. a = F ÷ m = 10 ÷ 2 = 5 m/s².',
+    spoken_feedback: 'Nice work writing your numbers so clearly! To find acceleration we divide the force by the mass, so ten divided by two gives five meters per second squared. Watch the two carts race to see the difference.',
+  },
+  projectile: {
+    mode: 'simulation', subject: 'physics', detected_from: 'voice_audio',
+    extracted_summary: 'Speed 20 m/s, angle 45°, g = 9.8 m/s², range answer: 40.8 m',
+    simulation_params: { sim_type: 'projectile', compared_quantity: 'range', student_value: 40.8, actual_value: 40.8, unit: 'm', angle_deg: 45, speed_mps: 20 },
+    strengths: 'You used the range formula R = v² sin(2θ) ÷ g and kept every unit correct.',
+    issues: 'None',
+    spoken_feedback: 'Wonderful! Your ball lands exactly where the true physics says, about forty point eight meters away. You are thinking like a real engineer.',
+  },
+  circuit: {
+    mode: 'simulation', subject: 'electronics', detected_from: 'paper_photo',
+    extracted_summary: 'V = 9 V, R = 3 Ω, answer: I = 27 A',
+    simulation_params: { sim_type: 'circuit', compared_quantity: 'current', student_value: 27, actual_value: 3, unit: 'A', voltage_v: 9, resistance_ohm: 3 },
+    strengths: 'You drew the circuit neatly and labelled the battery and the resistor.',
+    issues: "Ohm's law is I = V ÷ R. You multiplied. 9 ÷ 3 = 3 A.",
+    spoken_feedback: 'Your circuit drawing is very clear, well done! For current we divide the volts by the ohms, so nine divided by three is three amps.',
+  },
+  cad: {
+    mode: 'cad', subject: 'robotics', detected_from: 'paper_photo',
+    extracted_summary: 'Gear with 24 teeth, tooth size (module) 2, 8 mm thick, 6 mm shaft hole',
+    cad_code: 'use <raya_parts.scad>;\n$fn = 64;\n\nteeth = 24;        // number of teeth\ntooth_size = 2;    // module, in mm\nthickness = 8;     // mm\nshaft_hole = 6;    // mm\n\nspur_gear(teeth = teeth, mod = tooth_size, thickness = thickness, bore_d = shaft_hole);\n',
+    strengths: 'You wrote the number of teeth, the tooth size and the shaft hole. That is everything a gear needs.',
+    issues: 'None',
+    spoken_feedback: 'Great gear drawing! I built it in three D with twenty four teeth. Try changing the number of teeth in the code and press recompile.',
+  },
+  gears: {
+    mode: 'cad', subject: 'robotics', detected_from: 'paper_photo',
+    extracted_summary: 'Two gears that turn each other: 20 teeth and 12 teeth, tooth size (module) 2, on a base plate',
+    cad_code: 'use <raya_parts.scad>;\n$fn = 64;\n\nbig_teeth = 20;\nsmall_teeth = 12;\ntooth_size = 2;    // module, in mm\n\n// how far apart the two shafts must be\ngap = gear_center_distance(big_teeth, small_teeth, tooth_size);\n\nplace("base", at = [-30, -30, 0])\n  cube([gap + 50, 60, 3]);\n\nplace("big_gear", at = [0, 0, 3])\n  spur_gear(teeth = big_teeth, mod = tooth_size);\n\nplace("small_gear", at = [gap, 0, 3], rot = [0, 0, 180 / small_teeth])\n  spur_gear(teeth = small_teeth, mod = tooth_size);\n',
+    strengths: 'You gave both gears the same tooth size. That is the rule that lets two gears turn each other.',
+    issues: 'None',
+    spoken_feedback: 'Wonderful gear train! I built both gears and the base as three separate pieces. Each one has its own colour, and you can print them one by one.',
+  },
+  clarify: {
+    mode: 'clarify', subject: 'physics', detected_from: 'paper_photo',
+    extracted_summary: 'A ramp with a box on it. No numbers are readable.',
+    clarifying_question: 'How heavy is the box, and how steep is the ramp?',
+    strengths: 'Your ramp drawing is neat and I can see the box clearly.',
+    issues: 'None',
+    spoken_feedback: 'I love your ramp drawing! I just need two numbers to help: how heavy is the box, and how steep is the ramp?',
+  },
+};
